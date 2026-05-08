@@ -51,11 +51,16 @@ export function ScrollSteps({ items }: { items: ScrollStep[] }) {
         if (!el) return;
         const rect = el.getBoundingClientRect();
         const vh = window.innerHeight;
-        // Begin only when section top reaches 35% of viewport (later start),
-        // end when section bottom reaches 35% of viewport.
-        const start = vh * 0.35;
-        const end = -rect.height + vh * 0.65;
-        const p = Math.min(1, Math.max(0, (start - rect.top) / (start - end)));
+        // Pinned-style progress: begin only once the wrapper's top hits the
+        // top of the viewport (user has fully entered the section), and end
+        // when there's exactly one viewport left of the wrapper to scroll.
+        // The wrapper is tall (see JSX), so the animation plays slowly.
+        const scrollable = rect.height - vh;
+        if (scrollable <= 0) {
+          setProgress(rect.top <= 0 ? 1 : 0);
+          return;
+        }
+        const p = Math.min(1, Math.max(0, -rect.top / scrollable));
         setProgress(p);
       });
     };
