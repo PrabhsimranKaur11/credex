@@ -31,6 +31,16 @@ const RulerLines = ({ top = true, totalLines = 100 }: { top?: boolean; totalLine
   return <div className="relative w-full h-8 px-4">{lines}</div>;
 };
 
+const StepPreview = ({ item, side }: { item: ScrollStep; side: "left" | "right" }) => (
+  <div
+    className={`absolute top-1/2 hidden -translate-y-1/2 text-center text-2xl font-light text-white/[0.13] md:block ${
+      side === "left" ? "left-8" : "right-8"
+    }`}
+  >
+    {item.title}
+  </div>
+);
+
 export function ScrollSteps({ items }: { items: ScrollStep[] }) {
   const [activeIndex, setActiveIndex] = useState(0);
   const n = items.length;
