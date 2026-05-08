@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 
 export interface ScrollStep {
   id: number | string;
@@ -47,15 +47,9 @@ export function ScrollSteps({ items }: { items: ScrollStep[] }) {
     return () => window.clearInterval(timer);
   }, [n]);
 
-  const visibleItems = useMemo(
-    () =>
-      items.map((item, i) => {
-        const rawDistance = i - activeIndex;
-        const wrappedDistance = rawDistance > n / 2 ? rawDistance - n : rawDistance < -n / 2 ? rawDistance + n : rawDistance;
-        return { item, distance: wrappedDistance };
-      }),
-    [activeIndex, items, n],
-  );
+  const activeItem = items[activeIndex];
+  const previousItem = items[(activeIndex - 1 + n) % n];
+  const nextItem = items[(activeIndex + 1) % n];
 
   return (
     <div className="relative w-screen left-1/2 -translate-x-1/2 select-none overflow-hidden py-4 md:py-6">
@@ -66,34 +60,19 @@ export function ScrollSteps({ items }: { items: ScrollStep[] }) {
           </div>
 
           <div className="relative flex h-44 md:h-52 items-center justify-center overflow-hidden">
-            {visibleItems.map(({ item, distance }) => {
-                const absDistance = Math.abs(distance);
-                const isActive = absDistance < 0.5;
-                const scale = isActive ? 1 : 0.78;
-                const opacity = absDistance > 1.25 ? 0 : isActive ? 1 : 0.18;
-                return (
-                  <div
-                    key={item.id}
-                    className="absolute left-1/2 top-1/2 flex w-max -translate-x-1/2 -translate-y-1/2 items-center justify-center text-center font-light whitespace-nowrap will-change-transform"
-                    style={{
-                      marginLeft: `${distance * 34}vw`,
-                      transform: `translate(-50%, -50%) scale(${scale})`,
-                      opacity,
-                      zIndex: isActive ? 2 : 1,
-                      color: isActive ? "#ffffff" : "rgba(255,255,255,0.42)",
-                      textShadow:
-                        isActive
-                          ? "0 0 24px rgba(245,233,106,0.72), 0 0 64px rgba(180,215,255,0.42), 0 0 110px rgba(245,233,106,0.25)"
-                          : "none",
-                      fontSize: isActive ? "clamp(2.25rem, 5.2vw, 4.75rem)" : "clamp(1.2rem, 2.35vw, 2.25rem)",
-                      transition:
-                        "transform 0.9s cubic-bezier(0.22,1,0.36,1), opacity 0.75s ease-out, color 0.7s ease-out, text-shadow 0.7s ease-out, font-size 0.9s cubic-bezier(0.22,1,0.36,1)",
-                    }}
-                  >
-                    {item.title}
-                  </div>
-                );
-              })}
+            <StepPreview key={`prev-${previousItem.id}`} item={previousItem} side="left" />
+            <div
+              key={activeItem.id}
+              className="absolute left-1/2 top-1/2 z-10 flex w-[min(88vw,760px)] -translate-x-1/2 -translate-y-1/2 animate-enter items-center justify-center text-center font-light leading-none text-white will-change-transform"
+              style={{
+                fontSize: "clamp(2.1rem, 5.1vw, 4.65rem)",
+                textShadow:
+                  "0 0 24px rgba(245,233,106,0.72), 0 0 64px rgba(180,215,255,0.42), 0 0 110px rgba(245,233,106,0.25)",
+              }}
+            >
+              {activeItem.title}
+            </div>
+            <StepPreview key={`next-${nextItem.id}`} item={nextItem} side="right" />
 
             {/* Edge fades */}
             <div className="pointer-events-none absolute inset-y-0 left-0 w-32 md:w-48 bg-gradient-to-r from-[#03060f] to-transparent" />
