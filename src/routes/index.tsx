@@ -22,9 +22,7 @@ function Index() {
   const [result, setResult] = useState<AuditResult | null>(null);
   
   const aboutRef = useRef<HTMLElement>(null);
-  const howRef = useRef<HTMLElement>(null);
   const [aboutShift, setAboutShift] = useState(0);
-  const [howShift, setHowShift] = useState(0);
   const [isDesktop, setIsDesktop] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
 
@@ -55,12 +53,6 @@ function Index() {
           const rect = el.getBoundingClientRect();
           const p = Math.min(1, Math.max(0, 1 - (rect.top + rect.height * 0.2) / vh));
           setAboutShift(p);
-        }
-        const el2 = howRef.current;
-        if (el2) {
-          const rect = el2.getBoundingClientRect();
-          const p = Math.min(1, Math.max(0, 1 - (rect.top + rect.height * 0.3) / vh));
-          setHowShift(p);
         }
       });
     };
@@ -170,13 +162,8 @@ function Index() {
 
       {/* HOW IT WORKS */}
       <section
-        ref={howRef}
         id="how"
-        className="relative py-32 px-6"
-        style={{
-          transform: isDesktop && !reducedMotion ? `translateX(-${howShift * 18}px)` : "none",
-          transition: "transform 0.15s ease-out",
-        }}
+        className="relative pt-20 pb-24 px-6 overflow-hidden"
       >
         <div className="max-w-5xl mx-auto">
           <p className="text-[11px] font-mono text-white/50 uppercase tracking-[0.3em] mb-4">→ How it works</p>
@@ -186,7 +173,7 @@ function Index() {
 
         </div>
 
-        <div className="mt-16">
+        <div className="mt-8 md:mt-10">
           <ScrollSteps
             items={[
               { id: 1, title: "01 · Map your stack" },
