@@ -81,60 +81,67 @@ export function ScrollSteps({ items }: { items: ScrollStep[] }) {
   const targetX = -activePos * ITEM_WIDTH;
 
   return (
-    <div ref={sectionRef} className="relative w-screen left-1/2 -translate-x-1/2 select-none">
-      <div className="relative w-full overflow-hidden">
-        <div className="px-6 md:px-10">
-          <RulerLines top totalLines={80} />
-        </div>
-
-        <div className="relative flex items-center justify-center" style={{ height: "11rem" }}>
-          <div
-            className="flex items-center will-change-transform"
-            style={{
-              transform: `translate3d(${targetX}px, 0, 0)`,
-              transition: "transform 0.18s ease-out",
-              paddingLeft: `calc(50% - ${ITEM_WIDTH / 2}px)`,
-              paddingRight: `calc(50% - ${ITEM_WIDTH / 2}px)`,
-            }}
-          >
-            {items.map((item, i) => {
-              const dist = Math.abs(i - activePos);
-              const intensity = Math.max(0, 1 - dist);
-              const scale = 0.7 + intensity * 0.5; // 0.7 -> 1.2
-              const opacity = 0.35 + intensity * 0.65;
-              return (
-                <div
-                  key={item.id}
-                  className="flex items-center justify-center text-center font-light tracking-tight whitespace-nowrap"
-                  style={{
-                    width: `${ITEM_WIDTH}px`,
-                    transform: `scale(${scale})`,
-                    opacity,
-                    color: intensity > 0.5 ? "#ffffff" : "rgba(255,255,255,0.55)",
-                    textShadow:
-                      intensity > 0.05
-                        ? `0 0 ${8 + intensity * 14}px rgba(245,233,106,${intensity * 0.25}), 0 0 ${16 + intensity * 30}px rgba(180,215,255,${intensity * 0.18})`
-                        : "none",
-                    fontSize: "clamp(1.5rem, 3vw, 3rem)",
-                    transition: "transform 0.18s ease-out, opacity 0.18s ease-out, color 0.3s ease-out, text-shadow 0.3s ease-out",
-                  }}
-                >
-                  {item.title}
-                </div>
-              );
-            })}
+    <div
+      ref={sectionRef}
+      className="relative w-screen left-1/2 -translate-x-1/2 select-none"
+      style={{ height: `${(n + 1) * 90}vh` }}
+    >
+      <div className="sticky top-0 h-screen flex items-center">
+        <div className="relative w-full overflow-hidden">
+          <div className="px-6 md:px-10">
+            <RulerLines top totalLines={80} />
           </div>
 
-          {/* Edge fades */}
-          <div className="pointer-events-none absolute inset-y-0 left-0 w-32 md:w-48 bg-gradient-to-r from-[#03060f] to-transparent" />
-          <div className="pointer-events-none absolute inset-y-0 right-0 w-32 md:w-48 bg-gradient-to-l from-[#03060f] to-transparent" />
-        </div>
+          <div className="relative flex items-center justify-center" style={{ height: "16rem" }}>
+            <div
+              className="flex items-center will-change-transform"
+              style={{
+                transform: `translate3d(${targetX}px, 0, 0)`,
+                transition: "transform 0.35s cubic-bezier(0.22, 1, 0.36, 1)",
+                paddingLeft: `calc(50% - ${ITEM_WIDTH / 2}px)`,
+                paddingRight: `calc(50% - ${ITEM_WIDTH / 2}px)`,
+              }}
+            >
+              {items.map((item, i) => {
+                const dist = Math.abs(i - activePos);
+                const intensity = Math.max(0, 1 - dist);
+                const eased = Math.pow(intensity, 1.4);
+                const scale = 0.6 + eased * 0.95; // 0.6 -> 1.55 (active grows large)
+                const opacity = 0.18 + eased * 0.82;
+                return (
+                  <div
+                    key={item.id}
+                    className="flex items-center justify-center text-center font-light tracking-tight whitespace-nowrap"
+                    style={{
+                      width: `${ITEM_WIDTH}px`,
+                      transform: `scale(${scale})`,
+                      opacity,
+                      color: eased > 0.5 ? "#ffffff" : "rgba(255,255,255,0.5)",
+                      textShadow:
+                        eased > 0.05
+                          ? `0 0 ${10 + eased * 30}px rgba(245,233,106,${eased * 0.55}), 0 0 ${24 + eased * 60}px rgba(180,215,255,${eased * 0.4}), 0 0 ${50 + eased * 90}px rgba(245,233,106,${eased * 0.25})`
+                          : "none",
+                      fontSize: "clamp(1.5rem, 3vw, 3rem)",
+                      transition:
+                        "transform 0.35s cubic-bezier(0.22,1,0.36,1), opacity 0.35s ease-out, color 0.4s ease-out, text-shadow 0.4s ease-out",
+                    }}
+                  >
+                    {item.title}
+                  </div>
+                );
+              })}
+            </div>
 
-        <div className="px-6 md:px-10">
-          <RulerLines top={false} totalLines={80} />
+            {/* Edge fades */}
+            <div className="pointer-events-none absolute inset-y-0 left-0 w-32 md:w-48 bg-gradient-to-r from-[#03060f] to-transparent" />
+            <div className="pointer-events-none absolute inset-y-0 right-0 w-32 md:w-48 bg-gradient-to-l from-[#03060f] to-transparent" />
+          </div>
+
+          <div className="px-6 md:px-10">
+            <RulerLines top={false} totalLines={80} />
+          </div>
         </div>
       </div>
-
     </div>
   );
 }
