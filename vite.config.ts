@@ -12,4 +12,11 @@ export default defineConfig({
   tanstackStart: {
     server: { entry: "server" },
   },
+  // Disable the component tagger by setting dev mode to false or removing it
+  vite: {
+    define: {
+      // Try to disable the tagger
+      __LOVABLE_TAGGER__: false,
+    },
+  },
 });
