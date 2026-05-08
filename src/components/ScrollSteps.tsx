@@ -58,32 +58,33 @@ export function ScrollSteps({ items }: { items: ScrollStep[] }) {
   );
 
   return (
-    <div className="relative w-screen left-1/2 -translate-x-1/2 select-none overflow-hidden py-6 md:py-8">
-      <div className="relative flex min-h-[24rem] md:min-h-[28rem] items-center">
+    <div className="relative w-screen left-1/2 -translate-x-1/2 select-none overflow-hidden py-4 md:py-6">
+      <div className="relative flex min-h-[18rem] md:min-h-[21rem] items-center">
         <div className="relative w-full">
           <div className="flex items-center justify-center">
             <RulerLines top totalLines={100} />
           </div>
 
-          <div className="relative flex h-56 md:h-64 items-center justify-center overflow-hidden">
+          <div className="relative flex h-44 md:h-52 items-center justify-center overflow-hidden">
             {visibleItems.map(({ item, distance }) => {
                 const absDistance = Math.abs(distance);
                 const isActive = absDistance < 0.5;
-                const scale = isActive ? 1.28 : 0.82;
-                const opacity = absDistance > 1.5 ? 0 : isActive ? 1 : 0.24;
+                const scale = isActive ? 1 : 0.78;
+                const opacity = absDistance > 1.25 ? 0 : isActive ? 1 : 0.18;
                 return (
                   <div
                     key={item.id}
-                    className="absolute left-1/2 top-1/2 flex w-[min(82vw,760px)] -translate-x-1/2 -translate-y-1/2 items-center justify-center text-center font-light whitespace-nowrap will-change-transform"
+                    className="absolute left-1/2 top-1/2 flex w-[92vw] max-w-[980px] -translate-x-1/2 -translate-y-1/2 items-center justify-center text-center font-light whitespace-nowrap will-change-transform"
                     style={{
-                      transform: `translate(calc(-50% + ${distance * 46}vw), -50%) scale(${scale})`,
+                      transform: `translate(calc(-50% + ${distance * 36}vw), -50%) scale(${scale})`,
                       opacity,
+                      zIndex: isActive ? 2 : 1,
                       color: isActive ? "#ffffff" : "rgba(255,255,255,0.42)",
                       textShadow:
                         isActive
                           ? "0 0 24px rgba(245,233,106,0.72), 0 0 64px rgba(180,215,255,0.42), 0 0 110px rgba(245,233,106,0.25)"
                           : "none",
-                      fontSize: isActive ? "clamp(2.65rem, 6.6vw, 6.25rem)" : "clamp(1.35rem, 2.9vw, 2.7rem)",
+                      fontSize: isActive ? "clamp(2.25rem, 5.2vw, 4.75rem)" : "clamp(1.2rem, 2.35vw, 2.25rem)",
                       transition:
                         "transform 0.9s cubic-bezier(0.22,1,0.36,1), opacity 0.75s ease-out, color 0.7s ease-out, text-shadow 0.7s ease-out, font-size 0.9s cubic-bezier(0.22,1,0.36,1)",
                     }}
