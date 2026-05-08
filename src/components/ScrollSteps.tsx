@@ -74,9 +74,10 @@ export function ScrollSteps({ items }: { items: ScrollStep[] }) {
                 return (
                   <div
                     key={item.id}
-                    className="absolute left-1/2 top-1/2 flex w-[92vw] max-w-[980px] -translate-x-1/2 -translate-y-1/2 items-center justify-center text-center font-light whitespace-nowrap will-change-transform"
+                    className="absolute left-1/2 top-1/2 flex w-max -translate-x-1/2 -translate-y-1/2 items-center justify-center text-center font-light whitespace-nowrap will-change-transform"
                     style={{
-                      transform: `translate(calc(-50% + ${distance * 36}vw), -50%) scale(${scale})`,
+                      marginLeft: `${distance * 34}vw`,
+                      transform: `translate(-50%, -50%) scale(${scale})`,
                       opacity,
                       zIndex: isActive ? 2 : 1,
                       color: isActive ? "#ffffff" : "rgba(255,255,255,0.42)",
